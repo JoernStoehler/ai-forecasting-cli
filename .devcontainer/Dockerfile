@@ -21,6 +21,14 @@ RUN curl -fsSL https://deb.nodesource.com/setup_22.x | bash - \
     && rm -rf /var/lib/apt/lists/* \
     && node -v && npm -v
 
+# VS Code tunnel CLI (bake into image to avoid slow install on postCreate)
+RUN set -eux; \
+    tmpdir="$(mktemp -d)"; \
+    curl -fsSL "https://update.code.visualstudio.com/latest/cli-linux-x64/stable" -o "$tmpdir/vscode-cli.tar.gz"; \
+    tar -xzf "$tmpdir/vscode-cli.tar.gz" -C "$tmpdir"; \
+    install -m 0755 "$tmpdir/code" /usr/local/bin/code-tunnel; \
+    rm -rf "$tmpdir"
+
 USER vscode
 ENV HOME=/home/vscode
 WORKDIR /workspaces/ai-forecasting-cli

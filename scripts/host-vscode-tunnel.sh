@@ -11,7 +11,7 @@ if ! command -v devcontainer >/dev/null 2>&1; then
   exit 1
 fi
 
-TUNNEL_NAME="game"
+TUNNEL_NAME="forecast"
 CODE_TUNNEL_BIN="${CODE_TUNNEL_BIN:-/usr/local/bin/code-tunnel}"
 
 # Ensure the devcontainer is running so the tunnel can be launched inside it.

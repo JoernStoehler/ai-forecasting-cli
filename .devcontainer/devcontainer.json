@@ -12,5 +12,13 @@
   ],
   "containerEnv": {
     "HISTFILE": "/home/vscode/.bash_history_dir/.bash_history"
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "GitHub.copilot-chat",
+        "Anthropic.claude-code"
+      ]
+    }
   }
 }
