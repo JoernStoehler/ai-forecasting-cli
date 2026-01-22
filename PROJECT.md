@@ -21,8 +21,8 @@ Command-line interface for AI governance scenario simulation. TypeScript, Node.j
 - ✅ **Forecaster adapters** - Node (Gemini), mock, replay
 
 ### Testing
-- ❌ Integration tests (input→output)
-- ❌ Test fixtures and expected outputs
+- ✅ Integration tests (input→output)
+- ✅ Test fixtures and expected outputs
 - ✅ Mock forecaster for deterministic testing (from engine)
 
 ### Examples
@@ -31,8 +31,10 @@ Command-line interface for AI governance scenario simulation. TypeScript, Node.j
 
 ## Test Status
 
-- ❌ Integration tests not yet written (see TODO.md for test templates)
-- ⚠️ Manual testing ready - requires `npm install` first
+- ✅ Integration tests written and passing
+- ✅ All CLI commands tested (validate, prepare-prompt, apply)
+- ✅ TypeScript typechecking passes
+- ✅ Manual testing verified
 
 ## Development
 
