@@ -25,7 +25,7 @@ npm run check
 Transform event log to LLM prompt (for inspection or manual LLM use).
 
 ```bash
-npm run dev -- prepare-prompt eventlog.jsonl --bundle bundle.json --format text | less
+npm run dev -- prepare-prompt eventlog.jsonl --bundle bundle.md --format text | less
 ```
 
 ### 2. `llm` - Call LLM
@@ -51,20 +51,20 @@ Validate file formats and schemas.
 
 ```bash
 npm run dev -- validate eventlog.jsonl
-npm run dev -- validate bundle.json
+npm run dev -- validate bundle.md
 npm run dev -- validate config.yaml
 ```
 
 ## Example Workflow
 
 ```bash
-cd packages/cli/examples/basic
+cd examples/basic
 
 # Validate files
 npm run dev -- validate eventlog.jsonl
 
 # Inspect prompt
-npm run dev -- prepare-prompt eventlog.jsonl --bundle bundle.json --format text | less
+npm run dev -- prepare-prompt eventlog.jsonl --bundle bundle.md --format text | less
 
 # Call LLM
 export GEMINI_API_KEY=your_key_here
@@ -79,7 +79,7 @@ npm run dev -- apply eventlog.jsonl new-events.jsonl --in-place
 
 - **Event Log (JSONL)**: One JSON event per line, append-only
 - **Config (YAML)**: API keys, model settings, forecast options
-- **Bundle (JSON)**: System prompt + expert materials
+- **Bundle (Markdown)**: System prompt + expert materials
 
 ## Development
 

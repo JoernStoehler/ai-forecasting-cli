@@ -46,6 +46,6 @@ Import from `@ai-forecasting/engine/node` to avoid bundling node:fs into the web
 - Multiple turns: store one tape per turn (one file per API call) in a folder; the runner explicitly picks which tape to use—no hashes or auto-routing.
 
 ## Open Questions
-- Should we support optional “loose” request matching (ignore IDs/dates) for brittle prompts? Default is strict equality on model/systemPrompt/history.
-- Where to store fixtures per package (`packages/cli/test/fixtures/replays/` vs shared location)?
+- Should we support optional "loose" request matching (ignore IDs/dates) for brittle prompts? Default is strict equality on model/systemPrompt/history.
+- Where to store fixtures (`tests/fixtures/replays/` vs other location)?
 - Do we need a helper CLI to record + write tapes, or is the GenAI client wrapper enough?

@@ -11,17 +11,17 @@
 Command-line interface for the AI forecasting game engine. Enables fast iteration on scenarios and prompts without GUI overhead. Modular architecture for easy forking and modification.
 
 **Project Structure:**
-Monorepo with npm workspaces:
-- `packages/cli/` - CLI tool implementation
-  - `packages/cli/src/commands/` - CLI commands (prepare-prompt, llm, apply, validate)
-  - `packages/cli/src/io/` - File I/O (JSONL, JSON, YAML)
-  - `packages/cli/src/engine/` - Copied game engine (event sourcing, forecaster adapters)
-  - `packages/cli/tests/` - Integration tests (input→output)
-  - `packages/cli/examples/` - Example scenarios
+Single package structure:
+- `src/` - CLI tool implementation
+  - `src/commands/` - CLI commands (prepare-prompt, llm, apply, validate)
+  - `src/io/` - File I/O (JSONL, Markdown, YAML)
+  - `src/core/` - Core engine (event sourcing, validation, forecasters)
+- `tests/` - Integration tests (input→output)
+- `examples/` - Example scenarios
 - `.devcontainer/` - Minimal dev environment (Node.js, git, gh, ripgrep, jq)
 - `.claude/skills/` - Claude Code skills (git-worktrees, maintain-environment, write-skills, write-project-file)
 - `scripts/` - Utility scripts (hello.sh, worktree management)
-- Root config files (package.json with workspace scripts)
+- Root config files (package.json, tsconfig.json, vitest.config.ts)
 
 ---
 
@@ -62,10 +62,10 @@ npm run build
 - **Runtime validation** with Zod as single source of truth
 - **Zod schema inference** - types derived automatically
 
-### Isomorphic Engine
-- Engine copied from webapp (packages/webapp/src/engine/)
-- Runs in Node.js (CLI) and browser (webapp)
-- Forecaster adapters: Node (Gemini), mock, replay
+### Core Engine
+- Standalone engine implementation for Node.js
+- Forecaster adapters: Gemini (Node), mock
+- Event sourcing with validation and prompt building
 
 ---
 
@@ -94,9 +94,9 @@ npm run build
 
 ### Integration Tests (Primary)
 - **Input→output validation** - test full command pipelines
-- **Fixtures:** `packages/cli/tests/fixtures/` - input files
-- **Expected:** `packages/cli/tests/expected/` - expected outputs
-- **Test file:** `packages/cli/tests/integration.test.ts`
+- **Fixtures:** `tests/fixtures/` - input files
+- **Expected:** `tests/expected/` - expected outputs
+- **Test file:** `tests/integration.test.ts`
 
 **Why integration over unit:**
 - More thorough (tests full pipeline)
@@ -123,17 +123,18 @@ npm test -- apply
 ### Essential Reading
 - [`README.md`](./README.md) - Quick start guide
 - [`PROJECT.md`](./PROJECT.md) - **Complete project overview** (features, status, roadmap)
-- [`packages/cli/README.md`](./packages/cli/README.md) - CLI usage documentation
+- [`CLI.md`](./CLI.md) - CLI usage documentation
 
-### Engine Code
-- `packages/cli/src/engine/` - Copied from webapp (event sourcing, forecasters, validation)
-- `packages/cli/src/engine/index.ts` - Main engine API (createEngine, preparePrompt, aggregate)
-- `packages/cli/src/engine/schemas.ts` - Zod validation schemas (source of truth)
+### Core Engine Code
+- `src/core/` - Core engine (event sourcing, forecasters, validation)
+- `src/core/engine.ts` - Main engine API (createEngine, preparePrompt, aggregate)
+- `src/core/validation.ts` - Zod validation schemas (source of truth)
+- `src/core/forecasters/` - Forecaster implementations (Gemini, mock)
 
 ### CLI Implementation
-- `packages/cli/src/index.ts` - CLI entry point (commander.js)
-- `packages/cli/src/commands/` - Command implementations
-- `packages/cli/src/io/` - File I/O adapters (JSONL, JSON, YAML)
+- `src/index.ts` - CLI entry point (commander.js)
+- `src/commands/` - Command implementations
+- `src/io/` - File I/O adapters (JSONL, Markdown, YAML)
 
 ---
 
@@ -168,11 +169,11 @@ Environment is pre-configured with minimal dependencies via `.devcontainer/`.
 ## Common Tasks
 
 ### Adding a New Command
-1. Create command file in `packages/cli/src/commands/`
+1. Create command file in `src/commands/`
 2. Implement command following existing patterns (prepare-prompt, llm, apply, validate)
-3. Register command in `packages/cli/src/index.ts`
-4. Add tests in `packages/cli/tests/integration.test.ts`
-5. Update documentation (packages/cli/README.md, PROJECT.md)
+3. Register command in `src/index.ts`
+4. Add tests in `tests/integration.test.ts`
+5. Update documentation (CLI.md, PROJECT.md)
 6. Run full test suite before committing
 
 ### Fixing a Bug
@@ -212,7 +213,7 @@ npm run check              # Typecheck + tests
 ### File Formats
 - **JSONL (event logs):** One JSON object per line, newline-delimited
 - **YAML (config):** API keys, model settings, forecast options
-- **JSON (bundle):** System prompt + materials
+- **Markdown (bundle):** System prompt + materials in markdown format
 
 ---
 

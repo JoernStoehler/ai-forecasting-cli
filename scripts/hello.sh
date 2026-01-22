@@ -49,7 +49,9 @@ from types import SimpleNamespace
 # ---------- configuration (edit when the repo structure changes) ----------
 CONFIG = SimpleNamespace(
     must_show={
-        Path("packages"),
+        Path("src"),
+        Path("tests"),
+        Path("examples"),
         Path("docs"),
         Path(".claude"),
         Path("scripts"),
@@ -59,6 +61,7 @@ CONFIG = SimpleNamespace(
         Path("PROJECT.md"),
         Path("LICENSE"),
         Path("package.json"),
+        Path("tsconfig.json"),
     },
     skip_names={
         ".git",

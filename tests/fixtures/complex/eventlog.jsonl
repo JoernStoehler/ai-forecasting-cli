@@ -1,0 +1,9 @@
+{"type":"news-published","id":"news-2025-01-01-scenario","date":"2025-01-01","icon":"Landmark","title":"Scenario Start","description":"Complex scenario with all event types"}
+{"type":"scenario-head-completed","date":"2025-01-01"}
+{"type":"turn-started","actor":"game_master","from":"2025-01-01","until":"2025-06-30"}
+{"type":"hidden-news-published","id":"hidden-2025-03-15-secret","date":"2025-03-15","icon":"ShieldCheck","title":"Secret Development","description":"Classified AI research program"}
+{"type":"news-published","id":"news-2025-04-01-public","date":"2025-04-01","icon":"BrainCircuit","title":"Public Announcement","description":"Major AI lab releases new model"}
+{"type":"dice-rolled","roll":73,"at":"2025-05-01T10:00:00Z","label":"Capability breakthrough chance"}
+{"type":"news-patched","targetId":"news-2025-04-01-public","date":"2025-04-15","patch":{"description":"Updated: Model achieves unprecedented performance on reasoning tasks"}}
+{"type":"turn-finished","actor":"game_master","from":"2025-01-01","until":"2025-06-30"}
+{"type":"game-over","date":"2025-07-01","summary":"Scenario concluded: AGI achieved"}
