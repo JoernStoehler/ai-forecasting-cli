@@ -61,7 +61,6 @@ export {
   ScenarioEventArraySchema,
   PreparedPromptSchema,
 } from './schemas.js';
-export { createBrowserForecaster } from './adapters/geminiBrowserForecaster.js';
 export { createNodeForecaster } from './adapters/geminiNodeForecaster.js';
 export { createMockForecaster } from './adapters/mockForecaster.js';
 export type { ReplayTape, ReplayChunk } from './forecaster/replayTypes.js';
