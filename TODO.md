@@ -1,6 +1,6 @@
 # Implementation TODO
 
-This document guides implementing the CLI commands. All foundation is in place - you just need to implement the 4 core commands and their tests.
+This document tracks the implementation status and provides guidance for testing and polish.
 
 ## Status
 
@@ -10,11 +10,14 @@ This document guides implementing the CLI commands. All foundation is in place -
 - Documentation (CLAUDE.md, PROJECT.md, specs in docs/)
 - Example scenario (packages/cli/examples/basic/)
 - Devcontainer and scripts
+- **I/O adapters (JSONL, JSON, YAML) - IMPLEMENTED**
+- **CLI commands (4 commands) - IMPLEMENTED**
 
-❌ **To Implement:**
-1. I/O adapters (JSONL, JSON, YAML)
-2. CLI commands (4 commands)
-3. Integration tests
+❌ **To Test:**
+1. Run `npm install` and verify dependencies install correctly
+2. Run `npm run typecheck` and fix any TypeScript errors
+3. Manual testing of each command
+4. Write integration tests (optional for MVP)
 
 ## 1. Implement I/O Adapters
 

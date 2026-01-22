@@ -4,7 +4,8 @@
  * Read and write bundle files (system prompt + materials)
  */
 
-// TODO: Define Bundle type
+import fs from 'fs/promises';
+
 export interface Bundle {
   version: string;
   created_at: string;
@@ -17,9 +18,17 @@ export interface Bundle {
 }
 
 export async function readBundle(filePath: string): Promise<Bundle> {
-  throw new Error('Not implemented');
+  const content = await fs.readFile(filePath, 'utf-8');
+  const bundle = JSON.parse(content);
+
+  // Basic validation
+  if (!bundle.version || !bundle.system_prompt || !Array.isArray(bundle.materials)) {
+    throw new Error('Invalid bundle format: missing required fields (version, system_prompt, materials)');
+  }
+
+  return bundle;
 }
 
 export async function writeBundle(filePath: string, bundle: Bundle): Promise<void> {
-  throw new Error('Not implemented');
+  await fs.writeFile(filePath, JSON.stringify(bundle, null, 2), 'utf-8');
 }
