@@ -1,0 +1,30 @@
+{
+  "name": "ai-forecasting-cli",
+  "version": "0.1.0",
+  "description": "CLI for AI forecasting game engine - modular tool for scenario development and LLM-based simulation",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "npm run build -w packages/cli",
+    "dev": "npm run dev -w packages/cli",
+    "typecheck": "npm run typecheck -w packages/cli",
+    "test": "npm run test -w packages/cli",
+    "check": "npm run typecheck && npm run test"
+  },
+  "keywords": [
+    "ai",
+    "forecasting",
+    "cli",
+    "simulation",
+    "llm",
+    "gemini"
+  ],
+  "author": "Jörn Stöhler",
+  "license": "MIT",
+  "devDependencies": {
+    "typescript": "~5.8.2"
+  }
+}

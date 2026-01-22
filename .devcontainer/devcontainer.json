@@ -1,0 +1,16 @@
+{
+  "name": "ai-forecasting-cli",
+  "dockerFile": "Dockerfile",
+  "workspaceFolder": "/workspaces/ai-forecasting-cli",
+  "updateRemoteUserUID": true,
+  "postCreateCommand": "bash scripts/devcontainer-post-create.sh",
+  "mounts": [
+    "source=/srv/devhome/.claude-ai-forecasting-cli,target=/home/vscode/.claude,type=bind,consistency=cached",
+    "source=/srv/devhome/.config/gh,target=/home/vscode/.config/gh,type=bind,consistency=cached",
+    "source=/srv/devhome/.bash_history_dir,target=/home/vscode/.bash_history_dir,type=bind,consistency=cached",
+    "source=/srv/devworktrees/ai-forecasting-cli/worktrees,target=/workspaces/worktrees,type=bind,consistency=cached"
+  ],
+  "containerEnv": {
+    "HISTFILE": "/home/vscode/.bash_history_dir/.bash_history"
+  }
+}
