@@ -1,206 +1,300 @@
-# AI Forecasting CLI
+# AI Forecasting Project
 
-Command-line interface for AI governance scenario simulation. 
+**Purpose:** Build a system where AI agents can sample plausible future scenarios by combining expert mental models with grounding source materials.
 
-**Purpose:** Fast iteration on AI takeoff scenarios and prompts without GUI overhead. Event-sourced architecture enables reproducible simulations and easy forking for research.
-LLM-friendly UX allows automation of intellectual labor involved in scenario writing.
+**Core Problem:** Transferring expert intuition to AI agents is hard. Experts have "cached thoughts" - compressed mental models built from years of exposure to information. Simply stating conclusions doesn't transfer the underlying probability distributions. AI agents need access to the source materials that shaped those intuitions, plus structured guidance on how to sample from the resulting possibility space.
 
-**PROJECT.md:** Living design doc that tracks the features we actively want, and the instrumental decisions made to realize them.
+**This Document:** Living design doc that captures the project vision, rationale, and current state. Written to enable future AI agents to work autonomously, suggest improvements, and understand not just *what* we're building but *why*.
 
-## Features
+---
 
-- Iterative Scenario Writing: We separate background domain knowledge material from the concrete scenario. The scenario is iteratively refined by progressing the scenario time, which leads to appending new events to the event log.
-  - Alternative: Instead of progressing time, we could also refine by inserting or expanding upon events, or we could edit by replacing or removing events. However, we find it best to imitate a progression of time, since that allows us to focus on local short-time dynamics and actors with bounded rationality who do not plan ahead so much that forecasting across long-time horizons becomes easier than short-term horizons. Concretely this means we do not focus as much on long-term stylistic facts, e.g. counter-cultures, but either neglect them or let them emerge from the short-term dynamics that also give rise to them in reality.
-  - Alternative: We could try to write scenarios in one go. This is definitely feasible, i.e. all cognitive labor of turning abstract expert domain knowledge into overly concrete sampled scenario timelines can be delegated to modern LLMs and ai agents in particular. One important aspect here is to focus the agent on small subtasks, i.e. to focus on a local goal, to reason through it, to write the result, and then focus on the next local goal. Modern agents do have both the capability to follow tasks that were broken down into subtasks, and to break tasks down, so e.g. Claude Code would be a good fit for this. Additionally, agents can selectively read background material as needed, which prevents them from being overwhelmed by a large corpus of information at once. We focus in this project on the simplest agent-design where we externally steer the focus-reason-write loop and externally select the reading material. This is mainly due to the resulting increase in speed, and reduction in api costs, which allows for more experiments.
-- Files: 
-  - Event Log (JSONL): Append-only event log that records all events in the scenario. This is the source of truth for the scenario state.
-  - Config (YAML): Configuration file that contains API keys, model settings, and other options related to scaffolding and not directly to the domain content.
-  - Bundle (Markdown): Human-writeable and -readable file that contains the system prompt and expert background material.
-  - Prompt (JSON): Input for a text-to-text LLM, including the input text and output schema. Low-level file suitable for turning 1:1 into API calls.
-  - LLM Output (JSON): Raw output from the LLM, usually a JSON array of command objects.
-- CLI Commands:
-  - `prepare-prompt`: Transforms the event log into an LLM prompt. Also takes of course a config and bundle file as input. Writes the prompt file.
-  - `llm`: Calls the LLM with the prepared prompt, writes the raw output file.
-  - `apply`: Validates the LLM output commands, reduces them into events that are appended to the event log.
-  - `validate`: Validates the syntax of any of the files.
-  - The focus-reason-write loop then corresponds to running `prepare-prompt` (focus) and `llm` (reason + write), followed by an apply step to refocus on the updated scenario state.
-- Architecture:
-  - Event Sourcing: Append-only event log, pure function reduction of commands into events, and a pure projection of events into a prompt. We do not per-se have a state that we reduce, only the prompt projection, which we also do not need to cache since we are not performance-constrained.
-  - Type Safety: Zod validation with automatic TypeScript inference.
-  - Simple LLM Adapters: text-to-text, no streaming or chat roles needed. The prompt format is universal enough to be used with any LLM, or even be used with a command line AI agent such as claude code that directly reads the prompt file and write an output file.
-  - Handwritten and recorded LLM outputs for automated testing without API calls.
-  - Mainly integration tests, since we do not have much that needs unit testing.
+## The Vision
 
-### Multi-Seat Play
+We want to explore questions like: "What might the world look like in 2030 given current AI trajectory, US-China dynamics, and regulatory trends?"
 
-- In order to more accurately simulate strategic actors, we can split the focus of the scenario writer into multiple steps, each corresponding to a different "actor" in the scenario. The term "actor" or "seat" is taken loosely here, we group decision moments together that share some general behavioral pattern, often due to shared goals or beliefs. Roughly speaking, we can think of a "seat" as a writer who predicts how a principal agent with some objective and some (irrational/boundedly rational) behavioral impulses will act in the scenario. Example seats that may be worth separating from other seats include e.g. the US government versus the Chinese government, or governments versus private companies versus consumers. In order to merge insights from multiple seats, we let the seats express high-level agendas, which are collected, and then we let a single predictor writer turn these high-level agendas into overly concrete events. The writer can thus focus on both bringing different dynamics and agendas together via lower-level interaction effects, while the actors themselves can focus on strategic reasoning of one faction, while viewing the agendas set by other factions as part of a high-level game-theoretic environment.
-- The default modes of play are:
-  - Single Predictor / Lone Writer / GM self-play: the focus is on predicting all active actors at once. This is the simplest mode with fewest LLM calls, but also forces a single LLM to reason through various perspectives and dynamics in one reasoning pass.
-  - Single Predictor with Highlighted Player Seat: we move one especially interesting faction into a separate seat, and let the predictor focus on predicting the other factions, and the interaction with the player's high-level agendas into lower-level events.
-  - Single Predictor with Multiple Highlighted Seats: we move multiple interesting factions into separate seats, potentially with overlap or gaps, and let the predictor close the gaps, resolve overlap, and finally fill in the low-level interactions into concrete events.
+The naive approach - asking an LLM to write a scenario - produces generic outputs that don't reflect expert intuition about base rates, correlations, and tail risks. The LLM doesn't know which dynamics the expert considers most important, which historical analogies are most relevant, or how different factors interact.
 
-## Event Types
+Our approach: Create a structured knowledge base and sampling process where:
+1. Expert knowledge is captured in natural language (not just conclusions, but the observations and reasoning behind them)
+2. Source materials provide grounding (news items, historical events, data) so AI agents can reconstruct similar mental models
+3. A "game-ified" structure makes sampling tractable - AI agents can generate concrete scenarios by making explicit random choices at key decision points
 
-We use a modular event system, i.e. below we define mostly self-contained single-purpose event records that can be appended to the event log.
-We use by default a time granularity of year-month, i.e. YYYY-MM, since we do not want to force writers to order the commands they write down to the day-level, and since the day-level has little relevance.
-We use stable IDs for events that may be referenced later.
-We track authorship not as part of the events, since that's verbose, and instead we usually add an event at the start and end of any seat's turn.
+The output is a set of sampled scenarios that reflect the expert's probability distributions, not generic LLM priors.
 
-- Something Happened and is publicly known
-  ```typescript
-  interface NewsEvent {
-    type: "news";
-    date: string; // YYYY-MM
-    heading: string;
-    content: string;
-  }
-  ```
-  In the prompt projection, the NewsEvents are shown basically 1:1.
+---
 
-- Notes taken that are not publicly known
-  ```typescript
-  interface NoteEvent {
-    type: "note";
-    date: string; // YYYY-MM
-    heading: string;
-    content: string;
-    visibleToSeats: string[]; // which seats can see this note
-  }
-  ```
-  In the prompt projection, the NoteEvents are not shown only to some seats.
+## Milestones
 
-- We help LLMs with unbiased randomness by providing percentile prng numbers. In order to receive dice roll as part of the prompt projection, a random variable needs to be defined, which is then automatically filled in by the system.
-  ```typescript
-  interface RandomVariableDefinitionEvent {
-    type: "random-variable-definition";
-    name: string; // unique name
-    description: string;
-    visibleToSeats: string[]; // which seats can see this variable
-  }
-  ```
-  For example, many scenarios define a "capability progress" RV that describes what percentile of the predictor's expectations is realized by the scenario in the current time step. A percentile of 50 means the median path is taken, while a percentile of 90 means that the predictor sees 10% of paths as faster and 90% of paths as slower than how he continues the scenario.
-  ```typescript
-  interface RandomVariableValueEvent {
-    type: "random-variable-value";
-    name: string; // must match definition
-    percentile: number; // 1-100
-  }
-  ```
-  The system appends the RandomVariableValueEvent automatically at the end of any actor's turn. The variable's PRNGs are independent, e.g. with seed = hash(scenario seed, variable name) or similar.
+### Milestone 1: Knowledge Capture
 
-- If the end of the scenario is reached, the predictor can append a marker.
-  ```typescript
-  interface ScenarioEndEvent {
-    type: "scenario-end";
-    date: string; // YYYY-MM
-    reason: string; // short description of what concretely is designated as the end of the scenario
-  }
-  ```
-  Usually no more events are written after this event.
+**Goal:** Write down the expert's current mental models about the domains being forecast.
 
-- We also have markers, usually auto-generated, to indicate lifecycle phases.
-  ```typescript
-  interface TimeStepStartEvent {
-    type: "time-step-start";
-    from: string; // YYYY-MM
-    until: string; // YYYY-MM
-  }
-  interface SeatStartEvent {
-    type: "seat-start";
-    seat: string; // seat name
-  }
-  interface SeatEndEvent {
-    type: "seat-end";
-    seat: string; // seat name
-  }
-  ```
+**What this looks like:**
+- Prose describing key dynamics, actors, and their likely behaviors
+- Explicit statements of beliefs and uncertainty ("I think X is 60% likely because Y")
+- Identification of key variables that drive outcomes
+- Historical analogies and why they're relevant (or not)
 
-## Command Types
+**Why this is hard:**
+- Experts often can't articulate their cached thoughts - the compression is lossy
+- Writing forces precision that reveals gaps in understanding
+- The expert may realize they need more information to justify their intuitions
 
-### Game Master Commands
+**Effort:** Longest phase, requires significant expert time.
 
-The game master basically directly writes to the event log, with few constraints.
+**Output:** `knowledge/` folder with markdown files capturing expert mental models.
 
-- publish a NewsEvent
-  ```typescript
-  interface PublishNewsCommand {
-    type: "publish-news";
-    date: string; // YYYY-MM
-    heading: string;
-    content: string;
-  }
-  ```
-- publish a NoteEvent
-  ```typescript
-  interface PublishNoteCommand {
-    type: "publish-note";
-    date: string; // YYYY-MM
-    heading: string;
-    content: string;
-    visibleToSeats: string[]; // which seats can see this note
-  }
-  ```
-- define a RandomVariable
-  ```typescript
-  interface DefineRandomVariableCommand {
-    type: "define-random-variable";
-    name: string; // unique name
-    description: string;
-    visibleToSeats: string[]; // which seats can see this variable
-  }
-  ```
-- end the scenario
-  ```typescript
-  interface EndScenarioCommand {
-    type: "end-scenario";
-    date: string; // YYYY-MM
-    reason: string; // short description of what concretely is designated as the end of the scenario
-  }
-  ```
-- a noop that can extend the reasoning capabilities of LLMs
-  ```typescript
-  interface ThinkCommand {
-    type: "think";
-    scratchpad: string; // internal reasoning notes
-  }
-  ```
+### Milestone 2: Knowledge Enrichment
 
-### Seat Commands
+**Goal:** Gather source materials that ground the expert's cached thoughts.
 
-Seats issue high-level agendas, and not low-level events.
+**Why this matters:**
+The expert's mental models were shaped by exposure to specific information - news articles, historical events, data, conversations. AI agents haven't had this exposure. Simply telling them "I think the US government will do X" doesn't transfer the underlying reasoning.
 
-- a noop that can extend the reasoning capabilities of LLMs
-  ```typescript
-  interface ThinkCommand {
-    type: "think";
-    scratchpad: string; // internal reasoning notes
-  }
-  ```
-- publish a note event; the note will always be visible to the seat itself
-  ```typescript
-  interface PublishNoteCommand {
-    type: "publish-note";
-    date: string; // YYYY-MM
-    heading: string;
-    content: string;
-    visibleToSeats: string[]; // which additional seats can see this note
-  }
-  ```
+By providing source materials, we let AI agents:
+- See the same patterns the expert saw
+- Form similar intuitions about base rates and correlations
+- Avoid the "Chinese room" problem of parroting conclusions without understanding
 
-The game master then interprets the notes received from all seats, and turns them into low-level events.
+**What this looks like:**
+- Curated news items that illustrate key dynamics
+- Historical precedents with analysis of their relevance
+- Data and statistics that inform probability estimates
+- Counterexamples that bound the possibility space
 
-## Test Cases
+**Effort:** Medium - mostly curation and light annotation.
 
-TBD; list different properties of the system, and what test cases give us confidence that the system works as intended.
+**Output:** `knowledge/sources/` folder with annotated source materials.
 
-## Development
+### Milestone 3: Game-ification for AI Agents
 
-Uses Claude Code Web with automatic setup via SessionStart hook. See [CLAUDE.md](CLAUDE.md) for environment details.
+**Goal:** Structure the knowledge base so AI agents can sample scenarios.
 
-## Notes and Next Steps
+**The key insight:**
+Scenario generation requires making many concrete choices where the expert has uncertainty. Rather than forcing the expert to commit to specific outcomes, we:
+1. Identify key random variables (e.g., "How aggressive is the US government?")
+2. Let AI agents sample from the expert's implied distributions
+3. Generate internally-consistent scenarios by propagating those choices forward
 
-TBD; scratchpad for planning what to do next.
+**Example:**
+```
+Variable: US government aggressiveness toward China in 2026
+Expert belief: Distribution centered around "moderate escalation" but with fat tails
 
-## Rejected Ideas
+AI agent samples: random.random() = 0.48
+Interpretation: "48th percentile - roughly median expectation, so slow escalation
+of economic tensions but no military conflict"
 
-TBD; noteworthy ideas and why they were abandoned.
+The scenario then unfolds consistently with this choice.
+```
+
+**Why Claude Code is our first agent:**
+- Very capable (can reason about complex scenarios)
+- Flexible (can do RAG by reading file sections, searching, etc.)
+- High budget available ($200/month flatrate)
+- Interactive (can iterate on feedback about scenario plausibility)
+
+**Effort:** Long phase with many iterations. Expert provides feedback on whether sampled scenarios reflect their mental models.
+
+**Output:**
+- Structured materials optimized for AI agent consumption
+- Prompts and templates for scenario sampling
+- Calibration: sampled scenarios match expert intuitions
+
+### Milestone 4: Structure Exploration
+
+**Goal:** Experiment with different interaction patterns for scenario generation.
+
+**Options to explore:**
+
+1. **Single-pass generation:** AI agent writes complete scenario in one go
+   - Pro: Simple, fast
+   - Con: Hard to maintain consistency, reasoning may be shallow
+
+2. **Time-stepped generation:** Progress scenario in discrete time steps
+   - Pro: Local focus, bounded rationality matches reality
+   - Con: May miss long-term dynamics
+
+3. **Multi-agent / Multi-seat:** Different AI agents (or prompts) represent different actors
+   - E.g., one agent reasons as US government, another as China, then a "game master" resolves interactions
+   - Pro: Deeper strategic reasoning per actor
+   - Con: More complex, more API calls
+
+4. **Topic-stepped generation:** Each step focuses on a different domain
+   - E.g., economics, then politics, then technology, then integration
+   - Pro: Depth on each domain
+   - Con: May miss cross-domain interactions
+
+5. **Post-hoc refinement:** Generate rough scenario, then refine/expand
+   - Pro: Fast first draft, targeted improvement
+   - Con: May bake in early mistakes
+
+**Effort:** Medium - experimentation and comparison.
+
+**Output:** Documented findings on which structures work best for which purposes.
+
+### Milestone 5: Presentation
+
+**Goal:** Make the results useful and accessible.
+
+**Options:**
+
+1. **Static showcase:** Sample ~100 scenarios, create a webpage displaying them
+   - Shows the range of possibilities
+   - Good for communicating uncertainty
+
+2. **Interactive exploration:** Chat agent that searches scenario database
+   - "Show me scenarios where China invades Taiwan"
+   - On-the-fly correlation plots and analysis
+
+3. **Interactive participation:** Users contribute to scenario generation
+   - Take on a "seat" and make choices for one actor
+   - Override the AI's sampling with their own predictions
+   - Explore counterfactuals ("what if the US were more aggressive?")
+
+**Effort:** Depends on ambition. Static is straightforward, interactive requires more infrastructure.
+
+**Output:** Accessible presentation of project results.
+
+---
+
+## Design Principles
+
+### 1. Knowledge Transfer > Information Dump
+
+The goal is not to give AI agents maximum information, but to transfer the expert's *way of thinking* about the domain. This means:
+- Explain *why* certain dynamics matter, not just that they exist
+- Provide examples that illustrate patterns, not just state the patterns
+- Make probability distributions explicit, even when uncertain
+
+### 2. Explicit Randomness
+
+Humans are bad at sampling from distributions - we have biases toward availability, representativeness, etc. AI agents can use actual random number generators. By making random variables explicit:
+- Scenarios are reproducible (same seed = same scenario)
+- We can explore the full distribution, not just the median
+- The expert's uncertainty is honored rather than collapsed
+
+### 3. Local Focus, Global Coherence
+
+Break scenario generation into steps that focus on local dynamics:
+- Easier for AI agents to reason deeply
+- Matches how real-world actors make decisions (bounded rationality)
+- Reduces error accumulation from trying to plan too far ahead
+
+But ensure global coherence:
+- Earlier choices constrain later ones
+- Cross-cutting dynamics are explicitly addressed
+- Post-hoc review catches inconsistencies
+
+### 4. Iterate on Plausibility
+
+The expert's role shifts from "write the scenario" to "judge whether sampled scenarios are plausible." This is:
+- Faster (reading and judging is quicker than writing)
+- More scalable (can review many scenarios)
+- Better feedback (shows where the AI's model diverges from expert intuition)
+
+### 5. Progressive Disclosure
+
+AI agents shouldn't be overwhelmed with all information at once. Structure materials so agents can:
+- Read summaries first, details on demand
+- Search for specific topics
+- Focus on what's relevant to the current step
+
+This is why Claude Code works well - it naturally does RAG by reading file headers, searching, etc.
+
+---
+
+## Current State
+
+**Phase:** Pre-Milestone 1 (setup and planning)
+
+**Repository structure:**
+- `PROJECT.md` - This document (vision and roadmap)
+- `CLAUDE.md` - Developer guide for AI agents working on this project
+- `knowledge/` - Expert knowledge and source materials (to be created)
+- Minimal tooling scaffolding (package.json, etc.)
+
+**What's not yet built:**
+- Knowledge capture content
+- Source material curation
+- Sampling prompts and templates
+- Any presentation layer
+
+---
+
+## Domain Context (Placeholder)
+
+The initial domain focus is **AI governance and geopolitical dynamics**, specifically:
+- AI capability trajectory and timelines
+- US-China technology competition
+- Regulatory responses in different jurisdictions
+- Economic and social impacts
+
+This section will expand significantly during Milestone 1.
+
+---
+
+## Technical Approach
+
+### Why Event Sourcing (Future)
+
+When we build scenario infrastructure, we'll likely use event sourcing:
+- **Append-only event log:** Scenarios are sequences of events, easy to version and branch
+- **Reproducibility:** Same events = same scenario state
+- **Branching:** Easy to create "what if" variants by forking the event log
+
+### Why JSONL + Markdown
+
+- **JSONL for structured data:** Events, configurations, machine-readable content
+- **Markdown for prose:** Expert knowledge, source annotations, human-readable content
+- Both are AI-agent-friendly (easy to read, search, and generate)
+
+### Why CLI-First
+
+- Fast iteration without GUI overhead
+- Easy to automate and script
+- Works well with Claude Code and similar agents
+
+---
+
+## Open Questions
+
+1. **Scope of Milestone 1:** How much expert knowledge is "enough"? When do we move to Milestone 2?
+
+2. **Source material format:** How do we annotate sources to make them useful for AI agents? Just raw text? Summaries? Relevance tags?
+
+3. **Calibration process:** How do we measure whether sampled scenarios match expert intuition? Explicit scoring? Qualitative feedback?
+
+4. **Multi-expert scenarios:** Could this approach work with multiple experts who have different mental models? How would we represent disagreement?
+
+5. **Temporal dynamics:** The expert's mental models will update as real events unfold. How do we version and update the knowledge base?
+
+---
+
+## Glossary
+
+**Cached thoughts:** Mental models the expert has built from long exposure to a domain. Compressed and often hard to articulate fully.
+
+**Game-ification:** Structuring knowledge for interactive sampling, not making it into a literal game. The "game" is the AI agent making choices and seeing consequences unfold.
+
+**Seat:** A perspective or actor in the scenario. In multi-seat generation, different prompts/agents reason from different seats.
+
+**Random variable:** An explicit point of uncertainty where the AI agent samples from a distribution rather than committing to a specific value.
+
+**Scenario:** A specific, concrete timeline of events. One sample from the space of possibilities.
+
+**Prompt projection:** Transforming the current state (event log, context) into a prompt for an AI agent.
+
+---
+
+## References and Inspiration
+
+- Superforecasting (Tetlock): Calibrated probability estimates, foxes vs hedgehogs
+- Scenario planning (Shell): Multiple futures, not single predictions
+- Event sourcing (software pattern): Append-only logs, reproducibility
+- AI Dungeon / interactive fiction: AI-driven narrative generation with user participation
+
+---
+
+**Last Updated:** 2026-01-23
+**Owner:** Jörn Stöhler

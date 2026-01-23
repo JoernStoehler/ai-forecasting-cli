@@ -1,7 +1,7 @@
 #!/bin/bash
 set -e
 
-echo "=== AI Forecasting CLI - Session Initialization ==="
+echo "=== AI Forecasting - Session Initialization ==="
 
 # Install gh CLI if not available (CCWeb doesn't have it pre-installed)
 if ! command -v gh &> /dev/null; then
@@ -16,17 +16,11 @@ fi
 
 # gh auto-detects GH_TOKEN (CCWeb) or GITHUB_TOKEN env vars for auth
 
-# Install npm dependencies
-echo "Installing dependencies..."
-npm ci --silent
-echo "✓ Dependencies installed"
-
-# Type check
-echo "Running type check..."
-npm run typecheck
-echo "✓ Type check passed"
-
 echo ""
 echo "=== Session Ready ==="
+echo ""
+echo "Current phase: Pre-Milestone 1 (setup and planning)"
+echo "Read PROJECT.md for vision and roadmap"
+echo ""
 
 exit 0
