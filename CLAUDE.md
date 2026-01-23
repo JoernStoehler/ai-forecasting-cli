@@ -18,9 +18,8 @@ Single package structure:
   - `src/core/` - Core engine (event sourcing, validation, forecasters)
 - `tests/` - Integration tests (input→output)
 - `examples/` - Example scenarios
-- `.devcontainer/` - Minimal dev environment (Node.js, git, gh, ripgrep, jq)
-- `.claude/skills/` - Claude Code skills (git-worktrees, maintain-environment, write-skills, write-project-file)
-- `scripts/` - Utility scripts (hello.sh, worktree management)
+- `.claude/` - Claude Code configuration (settings, skills)
+- `scripts/` - Utility scripts (hello.sh, init-session.sh)
 - Root config files (package.json, tsconfig.json, vitest.config.ts)
 
 ---
@@ -140,32 +139,13 @@ npm test -- apply
 
 ## Development Environment
 
-This project supports dual environments for maximum flexibility.
+Development uses Claude Code Web. SessionStart hook (`scripts/init-session.sh`) auto-installs dependencies.
 
-### Local Devcontainer
+### Required Environment Variables
 
-Pre-configured environment via `.devcontainer/`:
-- **Persistent filesystem** - Changes retained across sessions
-- **Pre-installed tools** - Node.js, gh CLI, git, ripgrep, jq
-- **OAuth mounts** - GitHub credentials preserved
-- **Fast iteration** - No setup time between sessions
-
-### Claude Code Web
-
-Cloud-based environment for on-the-fly development:
-- **Fresh clone** - Repository cloned on default branch each session
-- **Universal image** - Node.js and common tools pre-installed
-- **SessionStart hook** - Auto-installs `gh` CLI and dependencies
-- **Environment variables** - Set `GITHUB_TOKEN` and `GEMINI_API_KEY` in session config
-- **Environment detection** - Scripts use `CLAUDE_CODE_REMOTE="true"` to detect web
-
-### Environment Parity
-
-Both environments run identical code:
-- `.claude/settings.json` - Project-level configuration (SessionStart hook)
-- `scripts/init-session.sh` - Environment-aware setup script
-- Web installs what devcontainer has pre-configured (gh CLI, npm packages)
-- Both support full workflow: test, commit, PR, push
+Set these in CCWeb session configuration:
+- `GITHUB_TOKEN` - Required for gh CLI (PRs, comments, issues)
+- `GEMINI_API_KEY` - Optional (uses mock forecaster if not set)
 
 ### Git Workflow
 - **Main branch:** For direct commits
@@ -247,7 +227,7 @@ npm run check              # Typecheck + tests
 ### Resources
 - **PROJECT.md** - Feature registry, status, roadmap
 - **Code itself** - Literate programming, documentation in code
-- **Skills** - `.claude/skills/` for specific tasks (git worktrees, environment maintenance)
+- **Skills** - `.claude/skills/` for doc maintenance tasks
 
 ### Questions?
 - Check documentation first (PROJECT.md, README.md)
@@ -274,6 +254,6 @@ npm run check              # Typecheck + tests
 
 ---
 
-**Last Updated:** 2026-01-22
+**Last Updated:** 2026-01-23
 **Maintained By:** Claude Code developers
 **Owner:** Jörn Stöhler

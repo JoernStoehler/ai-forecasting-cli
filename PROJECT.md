@@ -195,7 +195,7 @@ TBD; list different properties of the system, and what test cases give us confid
 
 ## Development
 
-Supports both local devcontainer and Claude Code Web environments with automatic setup via SessionStart hook. See [CLAUDE.md](CLAUDE.md) for environment details and developer guide.
+Uses Claude Code Web with automatic setup via SessionStart hook. See [CLAUDE.md](CLAUDE.md) for environment details.
 
 ## Notes and Next Steps
 
