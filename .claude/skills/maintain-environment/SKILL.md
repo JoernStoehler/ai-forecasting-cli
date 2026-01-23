@@ -7,7 +7,7 @@ description: Maintain the repo devcontainer environment and related workflow fil
 
 ## Scope
 
-- Single reproducible development environment.
+- Local devcontainer environment (for web environment setup, see `scripts/init-session.sh` and `.claude/settings.json`).
 - Definition files: `.devcontainer/Dockerfile`, `.devcontainer/devcontainer.json`, `scripts/devcontainer-post-create.sh`, `ai-forecasting-hackathon.code-workspace`.
 
 ## Change policy

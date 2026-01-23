@@ -195,15 +195,7 @@ TBD; list different properties of the system, and what test cases give us confid
 
 ## Development
 
-Dual environment support for flexible development workflow:
-
-- **Local Devcontainer:** Pre-configured environment (`.devcontainer/`) with persistent filesystem and pre-installed tools (Node.js, gh CLI, git). Ideal for maintaining OAuth mounts and iterating quickly.
-
-- **Claude Code Web:** Cloud-based development at [claude.ai/code](https://claude.ai/code). Fresh clone each session with automatic setup via SessionStart hook (`.claude/settings.json`). Set `GITHUB_TOKEN` and `GEMINI_API_KEY` in session environment variables.
-
-- **Environment Parity:** `scripts/init-session.sh` detects environment via `CLAUDE_CODE_REMOTE` and installs web-specific dependencies (gh CLI). Both environments run identical code and support full workflow (test, commit, PR, push).
-
-See [README.md](README.md) for quick start and [CLAUDE.md](CLAUDE.md) for detailed developer guide.
+Supports both local devcontainer and Claude Code Web environments with automatic setup via SessionStart hook. See [CLAUDE.md](CLAUDE.md) for environment details and developer guide.
 
 ## Notes and Next Steps
 
