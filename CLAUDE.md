@@ -140,7 +140,32 @@ npm test -- apply
 
 ## Development Environment
 
-Environment is pre-configured with minimal dependencies via `.devcontainer/`.
+This project supports dual environments for maximum flexibility.
+
+### Local Devcontainer
+
+Pre-configured environment via `.devcontainer/`:
+- **Persistent filesystem** - Changes retained across sessions
+- **Pre-installed tools** - Node.js, gh CLI, git, ripgrep, jq
+- **OAuth mounts** - GitHub credentials preserved
+- **Fast iteration** - No setup time between sessions
+
+### Claude Code Web
+
+Cloud-based environment for on-the-fly development:
+- **Fresh clone** - Repository cloned on default branch each session
+- **Universal image** - Node.js and common tools pre-installed
+- **SessionStart hook** - Auto-installs `gh` CLI and dependencies
+- **Environment variables** - Set `GITHUB_TOKEN` and `GEMINI_API_KEY` in session config
+- **Environment detection** - Scripts use `CLAUDE_CODE_REMOTE="true"` to detect web
+
+### Environment Parity
+
+Both environments run identical code:
+- `.claude/settings.json` - Project-level configuration (SessionStart hook)
+- `scripts/init-session.sh` - Environment-aware setup script
+- Web installs what devcontainer has pre-configured (gh CLI, npm packages)
+- Both support full workflow: test, commit, PR, push
 
 ### Git Workflow
 - **Main branch:** For direct commits

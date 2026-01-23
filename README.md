@@ -75,6 +75,38 @@ cat new-events.jsonl
 npm run dev -- apply eventlog.jsonl new-events.jsonl --in-place
 ```
 
+## Development Environments
+
+This project supports both local and web-based development with Claude Code.
+
+### Local (Devcontainer)
+
+Pre-configured environment with all tools installed. Open in VS Code with Dev Containers extension.
+
+```bash
+# Open in VS Code devcontainer (automatically configured)
+# Dependencies and tools (Node.js, gh CLI) pre-installed
+npm test
+```
+
+### Web (Claude Code Web)
+
+Work from anywhere without local setup. Visit [claude.ai/code](https://claude.ai/code).
+
+**First-time setup:**
+1. Connect GitHub account and install Claude GitHub App on this repo
+2. Set environment variables in session configuration:
+   - `GITHUB_TOKEN` - Required for `gh` CLI (PR creation, comments, etc.)
+   - `GEMINI_API_KEY` - Optional (uses mock forecaster if not set)
+
+**How it works:**
+- Repository cloned fresh each session (default branch)
+- Dependencies auto-install via SessionStart hook
+- `gh` CLI installed and authenticated automatically
+- Specify branch if needed: "Check out the feature-x branch and..."
+
+Both environments run identical code and have the same capabilities.
+
 ## File Formats
 
 - **Event Log (JSONL)**: One JSON event per line, append-only
