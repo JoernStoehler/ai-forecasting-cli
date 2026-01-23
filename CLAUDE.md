@@ -25,7 +25,7 @@ ai-forecasting-cli/
 │   └── (content written by expert)
 ├── scripts/
 │   ├── hello.sh        # Repo overview and sanity checks
-│   └── init-session.sh # Session initialization
+│   └── init-session.sh # SessionStart hook (context only, no installs)
 ├── package.json        # Minimal scaffolding
 └── tsconfig.json       # TypeScript config (for future tooling)
 ```
@@ -111,11 +111,26 @@ The expert writes domain content. AI agents support by:
 
 ## Development Environment
 
-Development uses Claude Code Web. SessionStart hook (`scripts/init-session.sh`) runs on session start.
+Development uses Claude Code Web.
+
+### SessionStart Hook
+The `scripts/init-session.sh` hook runs on every session start. It outputs brief context only - no installations (per Claude Code best practices: SessionStart should be fast).
+
+### On-Demand Setup
+Run these when needed (not automatically):
+
+```bash
+# Install gh CLI (required for PRs, issues, comments)
+mkdir -p ~/.local/bin && \
+curl -fsSL https://github.com/cli/cli/releases/download/v2.62.0/gh_2.62.0_linux_amd64.tar.gz | \
+tar -xzf - -C /tmp && \
+mv /tmp/gh_2.62.0_linux_amd64/bin/gh ~/.local/bin/ && \
+export PATH="$HOME/.local/bin:$PATH"
+```
 
 ### Environment Variables
 Set in CCWeb session configuration:
-- `GITHUB_TOKEN` - Required for gh CLI (PRs, comments, issues)
+- `GITHUB_TOKEN` or `GH_TOKEN` - gh CLI auto-detects these for auth
 
 ### Git Workflow
 - **Main branch:** For direct commits during setup
@@ -150,9 +165,6 @@ Set in CCWeb session configuration:
 ```bash
 # Repo overview and sanity checks
 bash scripts/hello.sh
-
-# Initialize session (runs automatically on CCWeb)
-bash scripts/init-session.sh
 ```
 
 Future commands (once tooling is built):
