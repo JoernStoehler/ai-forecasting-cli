@@ -1,0 +1,7 @@
+# Raw data files (too large for git)
+*.csv
+*.json
+*.pdf
+
+# Keep markdown extracts and documentation
+!*.md
