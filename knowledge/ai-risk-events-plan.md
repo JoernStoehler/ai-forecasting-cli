@@ -364,6 +364,70 @@ Things we looked for but didn't find good compilations of:
 - Public opinion shift data over time
 - China AI safety/governance developments (ChinAI newsletter exists but didn't assess)
 
+### 7.8 Meta-Compilations Found (people who gathered resources)
+
+| Resource | Author/Maintainer | Quality signals | Coverage |
+|----------|-------------------|-----------------|----------|
+| **[Shallow Review of Technical AI Safety](https://www.lesswrong.com/posts/fAW6RXLKTLHC3WXkS/shallow-review-of-technical-ai-safety-2024)** (2024, 2025 editions) | Stag, Stephen McAleese, jordine, Dr. David Mathers | Annual publication, ~800 links, explicit methodology ("1hr per topic"), spreadsheet companion | Technical safety research landscape |
+| **[All the Labs AI Safety Plans](https://www.lesswrong.com/posts/dwpXvweBrJwErse3L/all-the-lab-s-ai-safety-plans-2025-edition)** (2025 edition) | AI Safety Info | Tracks policy changes over time, covers Anthropic/OpenAI/DeepMind | RSPs and safety frameworks |
+| **[AI Governance Map (aigov.world)](https://aigov.world/)** | Hamish Huggard, funded by Nonlinear | Comprehensive org database | AI governance organizations globally |
+| **[AI Governance Tracker by Country](https://forum.effectivealtruism.org/posts/8tJbcAXDZKEqQXgyR/ai-governance-tracker-of-each-country-per-region)** | BlueDot Impact project | ~190 countries, structured tables | National AI policies |
+| **[List of AI Safety Papers from Companies 2023-2024](https://www.lesswrong.com/posts/CvcAotnpQhFbTPpzm/list-of-ai-safety-papers-from-companies-2023-2024)** | LessWrong community | Google spreadsheet, x-risk relevant | Lab safety research output |
+| **[AI Safety Field Growth Analysis 2025](https://www.lesswrong.com/posts/8QjAnWyuE9fktPRgS/ai-safety-field-growth-analysis-2025)** | EA Forum | Quantitative, tracks FTEs over time | Field size and growth |
+| **[Where the Chips Fall (CSIS)](https://www.csis.org/analysis/where-chips-fall-us-export-controls-under-biden-administration-2022-2024)** | CSIS | Established think tank, primary source citations | US semiconductor export controls 2022-2024 |
+
+### 7.9 Forecasting Track Record Resources
+
+| Resource | What it provides | Quality signal |
+|----------|------------------|----------------|
+| **[Jacob Steinhardt's AI Forecasting](https://bounded-regret.ghost.io/scoring-ml-forecasts-for-2023/)** | Scored predictions on MATH/MMLU benchmarks 2021-2024 | Verified track record, shows who was right/wrong |
+| **[Metaculus AI Benchmark Tournament](https://www.metaculus.com/aib/)** | Ongoing AI capability predictions with scoring | Continuous calibration data, bots vs humans |
+| **[Personal forecasting retrospective 2020-2022](https://www.foxy-scout.com/retro/)** | Individual forecaster's scored predictions | Shows calibration, admits errors |
+
+**Key finding from forecasting retrospectives:**
+- Superforecasters systematically underestimated AI progress (MATH: predicted 13%, actual 50%)
+- AI domain experts outperformed superforecasters on AI questions
+- Metaculus crowd performed best overall
+- April 2024: ~2x acceleration in capability progress (breakpoint identified by Epoch AI)
+
+### 7.10 Quality Assessment Heuristics
+
+For assessing source quality without recent expert consensus:
+
+**High-confidence signals (transfer from established domains):**
+1. **Verified track records** - Forecasters with scored predictions (Steinhardt, Metaculus)
+2. **Institutional credibility** - CRS, CSIS, RAND, GovAI, FLI (established research organizations)
+3. **Primary source linkage** - Resources citing official announcements, legislation text, company statements
+4. **Methodology transparency** - Authors explain their process, acknowledge limitations
+5. **Ongoing maintenance** - Clear update dates, version history
+6. **Cross-referencing** - Multiple independent sources report same event
+
+**Medium-confidence signals:**
+1. **Author credentials** - Jack Clark (Anthropic co-founder), Jacob Steinhardt (Berkeley professor)
+2. **Community endorsement** - High karma on LessWrong/EA Forum, many citations
+3. **Structured format** - Spreadsheets, databases indicate systematic effort
+
+**Domain-specific quality markers:**
+- **Geopolitics/Policy**: Congressional Research Service (nonpartisan), think tank reports with methodology
+- **Capabilities**: Benchmark scores, compute measurements (quantifiable)
+- **Lab dynamics**: Primary sources (company blogs, press releases), named journalist reports (FT, NYT)
+- **Incidents**: AI Incident Database (structured, cited sources)
+
+**Red flags:**
+- Anonymous sources without verification pathway
+- No dates or version information
+- Claims without links to primary sources
+- Obvious commercial/advocacy bias without disclosure
+
+**Academic sources (special considerations):**
+- ~1.5 year publication lag - useful for 2020-2023 events, less so for recent
+- Many AI researchers skip journals; word-of-mouth and preprints dominate
+- arXiv more current than journals, but no peer review
+- High slop/spam/motivated-lies risk in the space
+- **Use for:** Getting pointers to events worth investigating
+- **Be skeptical of:** Accidental or intentional omissions, mislabeling, misinterpretation
+- **Verify via:** Primary sources, cross-referencing with other compilations
+
 ---
 
-**Next step:** Begin Phase 2 systematic collection, starting with AI Lab Watch and Oliver Patel's governance timeline.
+**Next step:** Begin Phase 2 systematic collection, starting with the Shallow Review and AI Lab Watch.
