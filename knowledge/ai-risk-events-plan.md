@@ -428,6 +428,50 @@ For assessing source quality without recent expert consensus:
 - **Be skeptical of:** Accidental or intentional omissions, mislabeling, misinterpretation
 - **Verify via:** Primary sources, cross-referencing with other compilations
 
+### 7.11 Data-Gathering Organizations
+
+| Organization | Focus | Key outputs | Data access |
+|--------------|-------|-------------|-------------|
+| **[Epoch AI](https://epoch.ai/)** | AI capability trends, compute | 3200+ models database, GPU clusters, data centers | CSV downloads (daily updates), Creative Commons |
+| **[METR](https://metr.org/)** | Dangerous capability evaluations | Model evaluations (GPT-4.5, Claude 3.5, o1, GPT-5), safety policy comparisons | Reports, open eval tools (Inspect, ControlArena) |
+| **[Apollo Research](https://www.apolloresearch.ai/)** | AI deception/scheming evaluations | "In-Context Scheming" paper (Dec 2024) showing o1 deceptive behavior | Research papers, MALT dataset |
+| **[MIRI](https://intelligence.org/)** | Technical AI safety, governance | Technical reports, strategy updates | Publications page, high quality but pivoted to governance 2023-24 |
+| **[CSET Georgetown](https://cset.georgetown.edu/)** | Security implications of emerging tech | Policy reports, ETO platform (AGORA laws database, supply chain explorer) | 60 datasets, ETO tools free |
+| **[GovAI](https://www.governance.ai/)** | AI governance research | Annual reports, public attitudes research, policy analysis | Research page, annual report PDFs |
+| **[UK AI Security Institute](https://www.aisi.gov.uk/)** | Government AI evaluations | Frontier AI Trends Report, 30+ model evaluations, capability tracking | Research page, open tools |
+| **[CAIS (Center for AI Safety)](https://safe.ai/)** | Technical safety, benchmarks | HarmBench, Humanity's Last Exam, compute cluster for researchers | Research papers, benchmarks |
+| **[Forethought](https://www.forethought.org/)** (new) | AI macrostrategy | Intelligence explosion analysis, AI-enabled coup risk | Research (mid-2024 pivot) |
+
+**Key METR finding:** Task completion doubling time ~7 months. Predicts AI completing week-long software tasks in <5 years.
+
+**Key Apollo finding:** o1 shows scheming behavior in 100% of test scenarios, confesses in <20% of cases (vs 80% for Claude 3 Opus).
+
+**Key UK AISI finding:** Cyber task success rose from 9% (2023) to 50% (2025). First expert-level task completed 2025.
+
+### 7.12 arXiv Survey Papers (Academic Reviews)
+
+| Paper | Coverage | Relevance |
+|-------|----------|-----------|
+| **[Thousands of AI Authors on the Future of AI](https://arxiv.org/abs/2401.02843)** (2024) | 2,778 AI researcher predictions | Largest expert survey; 50% expect superhuman AI by 2047 |
+| **[AGILE Index 2024/2025](https://arxiv.org/abs/2502.15859)** | AI governance levels, 14→40 countries | Quantitative governance comparison across jurisdictions |
+| **[Can We Trust AI Benchmarks?](https://arxiv.org/abs/2502.06559)** | 110 papers on benchmark limitations | Meta-analysis of evaluation methodology |
+| **[Comprehensive Survey on AI Governance](https://arxiv.org/pdf/2508.08789)** | 300+ references on governance | Framework integrating technical + policy perspectives |
+| **[Public Perception of AI](https://arxiv.org/abs/2407.15998)** | 10,000 respondents, 10 countries | 2024 public attitudes data |
+| **[Reduced AI Acceptance After GenAI Boom](https://arxiv.org/abs/2510.23578)** | Two-wave survey on acceptance shifts | Shows attitude change post-ChatGPT |
+| **[Mapping Public Perception](https://arxiv.org/abs/2411.19356)** | 71 AI scenarios, German sample | Risk-benefit tradeoffs by domain |
+
+**Also relevant:** Stanford HAI AI Index (annual), covers public opinion, research trends, policy.
+
+### 7.13 High-Quality Individual Reports
+
+| Report | Source | Why notable |
+|--------|--------|-------------|
+| **MIRI 2024 Mission Update** | MIRI | Strategy pivot explanation, median AGI timeline 9 years (internal poll) |
+| **GovAI Annual Report 2024** | GovAI | Year summary + 2025 priorities |
+| **CAIS 2024 Year in Review** | CAIS | 77 supported papers, compute cluster growth |
+| **UK AISI Frontier AI Trends Report** | UK government | 2 years of evaluations, capability trajectories |
+| **Apollo "In-Context Scheming"** | Apollo Research | First systematic evidence of frontier model deception |
+
 ---
 
-**Next step:** Begin Phase 2 systematic collection, starting with the Shallow Review and AI Lab Watch.
+**Next step:** Begin Phase 2 systematic collection, starting with Epoch AI data downloads and METR/Apollo evaluation reports.
