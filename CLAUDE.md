@@ -128,8 +128,6 @@ mv /tmp/gh_2.62.0_linux_amd64/bin/gh ~/.local/bin/ && \
 export PATH="$HOME/.local/bin:$PATH"
 ```
 
-**Before using `gh` commands:** Run the install above. CCWeb doesn't have gh pre-installed, and the install path is non-obvious. Auth is automatic via `GH_TOKEN` env var.
-
 ### Environment Variables
 Set in CCWeb session configuration:
 - `GITHUB_TOKEN` or `GH_TOKEN` - gh CLI auto-detects these for auth
