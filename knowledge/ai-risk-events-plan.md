@@ -298,9 +298,13 @@ This enables readers to update on absence, not just presence.
 | Tool | Works? | Notes |
 |------|--------|-------|
 | `WebSearch` | ✓ Yes | Fast, effective for finding sources |
-| `WebFetch` | Partial | Works on Substack, FLI, AI Lab Watch. Fails on Wikipedia (403), JS-heavy sites (AI Incident Database), bot-protected sites (issarice). |
-| GraphQL API | Untested | AI Incident Database has public API at `/api/graphql` - would need to test |
-| CSV downloads | Available | AI Incident Database offers weekly snapshots - would need to download via Bash |
+| `WebFetch` | Partial | Works on Substack, FLI, AI Lab Watch, GitHub. Fails on Wikipedia (403), JS-heavy sites, bot-protected sites. |
+| `Bash` + `curl` | ✓ Yes | Works for direct CSV downloads (tested Epoch AI) |
+| **Epoch AI CSV** | ✓ Yes | Direct download works: `curl https://epoch.ai/data/notable_ai_models.csv` |
+| **AI Incident DB GraphQL** | ✗ No | Domain-restricted: "Forbidden - Invalid origin" |
+| **AI Incident DB Kaggle** | Untested | Alternative: kaggle.com/datasets/konradb/ai-incident-database |
+| **Stanford HAI PDF** | ✓ Yes | Direct download: hai.stanford.edu/assets/files/hai_ai_index_report_2025.pdf |
+| **CSET ETO tools** | ✓ Yes | Web-based, no API needed: eto.tech (AGORA, PARAT, Country Tracker) |
 
 ### 7.4 Coverage Assessment by Category
 
@@ -441,6 +445,9 @@ For assessing source quality without recent expert consensus:
 | **[UK AI Security Institute](https://www.aisi.gov.uk/)** | Government AI evaluations | Frontier AI Trends Report, 30+ model evaluations, capability tracking | Research page, open tools |
 | **[CAIS (Center for AI Safety)](https://safe.ai/)** | Technical safety, benchmarks | HarmBench, Humanity's Last Exam, compute cluster for researchers | Research papers, benchmarks |
 | **[Forethought](https://www.forethought.org/)** (new) | AI macrostrategy | Intelligence explosion analysis, AI-enabled coup risk | Research (mid-2024 pivot) |
+| **[Stanford HAI](https://hai.stanford.edu/)** | Comprehensive AI trends | Annual AI Index Report (8th edition 2025), covers R&D, economy, policy, public opinion | PDF download, arXiv mirror |
+| **[EU AI Watch (JRC)](https://ai-watch.ec.europa.eu/)** | European AI landscape | National AI strategies, AI Act implementation, public sector adoption | Reports, data collection (2018-2022 active) |
+| **[AI Incident Database](https://incidentdatabase.ai/)** | AI harms catalog | 1000+ incidents, structured taxonomy | Kaggle dataset (API domain-restricted) |
 
 **Key METR finding:** Task completion doubling time ~7 months. Predicts AI completing week-long software tasks in <5 years.
 
@@ -471,6 +478,81 @@ For assessing source quality without recent expert consensus:
 | **CAIS 2024 Year in Review** | CAIS | 77 supported papers, compute cluster growth |
 | **UK AISI Frontier AI Trends Report** | UK government | 2 years of evaluations, capability trajectories |
 | **Apollo "In-Context Scheming"** | Apollo Research | First systematic evidence of frontier model deception |
+
+### 7.14 Procedural Knowledge (How to Access Sources)
+
+**Epoch AI:**
+```bash
+# Download notable models (recommended for analysis)
+curl -o knowledge/snapshots/epoch_notable_models.csv "https://epoch.ai/data/notable_ai_models.csv"
+
+# Other available CSVs:
+# - all_ai_models.csv (full database, larger)
+# - large_scale_ai_models.csv (>10²³ FLOP)
+# - frontier_models.csv (top-10 compute at release)
+```
+- Updates daily
+- License: Creative Commons Attribution
+- Contact: data@epoch.ai
+
+**AI Incident Database:**
+- GraphQL API (`/api/graphql`) is **domain-restricted** - doesn't work from CLI
+- Alternative: Kaggle dataset at `kaggle.com/datasets/konradb/ai-incident-database`
+- Would need Kaggle CLI or manual download
+
+**Stanford HAI AI Index:**
+```bash
+# Full 2025 report (~400 pages)
+curl -o knowledge/snapshots/hai_ai_index_2025.pdf "https://hai.stanford.edu/assets/files/hai_ai_index_report_2025.pdf"
+```
+- PDF format (not ideal for AI processing)
+- Consider extracting key tables/figures to markdown
+
+**CSET ETO Tools:**
+- Web-based interfaces, no bulk download API
+- AGORA (AI laws): Browse at eto.tech, copy relevant entries manually
+- PARAT (companies): Interactive dashboard
+- Workaround: Use WebFetch on specific pages
+
+**UK AISI:**
+- Frontier AI Trends Report at aisi.gov.uk/frontier-ai-trends-report
+- Open source eval tools: github.com/UKGovernmentBEIS/inspect_ai
+
+**Import AI Newsletter:**
+- Archive at importai.substack.com/archive
+- Individual issues accessible via WebFetch
+- No bulk export; would need to fetch issue-by-issue
+
+**LessWrong/EA Forum posts:**
+- WebFetch works on individual posts
+- Example: `WebFetch("https://www.lesswrong.com/posts/XXX", "Extract key events...")`
+
+### 7.15 Data Snapshot Strategy
+
+**Folder structure:**
+```
+knowledge/
+├── snapshots/           # Downloaded data files
+│   ├── epoch/           # Epoch AI CSVs
+│   ├── extracted/       # Markdown extracts from PDFs/reports
+│   └── README.md        # What's here, when downloaded
+├── events/              # Phase 2 output (event entries)
+└── ai-risk-events-plan.md
+```
+
+**Format preferences (most to least preferred):**
+1. **Markdown** - AI-readable, version-controllable, low tokens
+2. **CSV** - Structured data, easy to process
+3. **JSON** - Structured, but more verbose than CSV
+4. **PDF** - Extract key content to markdown, keep PDF as reference
+5. **HTML** - Strip to markdown, discard styling
+
+**Snapshot metadata:**
+Each snapshot should record:
+- Source URL
+- Download date
+- Any filtering/processing applied
+- License/attribution requirements
 
 ---
 
