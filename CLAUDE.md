@@ -1,157 +1,39 @@
 # Claude Code Developer Guide
 
-**Project:** AI Forecasting CLI - Command-line tool for LLM-based scenario simulation
+**Project:** AI Forecasting - Expert knowledge capture and scenario sampling
 **Owner:** Jörn Stöhler
-**Tech Stack:** TypeScript, Node.js, Zod, Gemini 2.5 Flash
+**Current Phase:** Pre-Milestone 1 (setup and planning)
 
 ---
 
-## Project Overview
+## What This Project Is
 
-Command-line interface for the AI forecasting game engine. Enables fast iteration on scenarios and prompts without GUI overhead. Modular architecture for easy forking and modification.
+A system for transferring expert mental models to AI agents, enabling them to sample plausible future scenarios. The key insight: experts have "cached thoughts" that are hard to articulate - we need both the conclusions AND the source materials that shaped those conclusions.
 
-**Project Structure:**
-Single package structure:
-- `src/` - CLI tool implementation
-  - `src/commands/` - CLI commands (prepare-prompt, llm, apply, validate)
-  - `src/io/` - File I/O (JSONL, Markdown, YAML)
-  - `src/core/` - Core engine (event sourcing, validation, forecasters)
-- `tests/` - Integration tests (input→output)
-- `examples/` - Example scenarios
-- `.claude/` - Claude Code configuration (settings, skills)
-- `scripts/` - Utility scripts (hello.sh, init-session.sh)
-- Root config files (package.json, tsconfig.json, vitest.config.ts)
+**Read PROJECT.md for the full vision, milestones, and rationale.**
 
 ---
 
-## Quick Start
+## Repository Structure
 
-### First Steps
-1. **Run hello script:** `bash scripts/hello.sh` - Prints repo map and sanity checks
-2. **Install dependencies:** `npm install`
-3. **Run CLI:** `npm run dev -- --help`
-4. **Run tests:** `npm test`
-
-### Development Workflow
-```bash
-# Typecheck
-npm run typecheck
-
-# Run integration tests
-npm test
-
-# Run CLI in dev mode
-npm run dev -- <command> [args]
-
-# Build for distribution
-npm run build
+```
+ai-forecasting-cli/
+├── PROJECT.md          # Vision, milestones, design principles (read this first)
+├── CLAUDE.md           # This file - developer guide for AI agents
+├── knowledge/          # Expert knowledge and sources (Milestone 1-2 output)
+│   ├── README.md       # How knowledge/ is organized
+│   └── (content written by expert)
+├── scripts/
+│   ├── hello.sh        # Repo overview and sanity checks
+│   └── init-session.sh # Session initialization
+├── package.json        # Minimal scaffolding
+└── tsconfig.json       # TypeScript config (for future tooling)
 ```
 
----
-
-## Architecture
-
-### Event Sourcing
-- **Append-only event log** (JSONL format)
-- **Pure function reduction** from events to state
-- **Reproducible state** - same events = same state
-
-### Type Safety
-- **Strict TypeScript** throughout
-- **Runtime validation** with Zod as single source of truth
-- **Zod schema inference** - types derived automatically
-
-### Core Engine
-- Standalone engine implementation for Node.js
-- Forecaster adapters: Gemini (Node), mock
-- Event sourcing with validation and prompt building
-
----
-
-## Code Conventions
-
-### KISS & YAGNI
-- Simple, standard, well-known solutions only
-- Don't add features beyond what's requested
-- Don't refactor code you didn't change
-- Don't add error handling for impossible scenarios
-- Delete unused code completely (no comments like "// removed")
-
-### Progressive Disclosure
-- Read what's relevant to your task
-- Documentation lives in code (literate programming style)
-- Extra guidance in: `CLAUDE.md`, `PROJECT.md`, `.claude/skills/`
-
-### Aggressively Prune False Information
-- Never document removed features or previous versions
-- Only current state matters
-- False or misleading information is worse than no documentation
-
----
-
-## Testing
-
-### Integration Tests (Primary)
-- **Input→output validation** - test full command pipelines
-- **Fixtures:** `tests/fixtures/` - input files
-- **Expected:** `tests/expected/` - expected outputs
-- **Test file:** `tests/integration.test.ts`
-
-**Why integration over unit:**
-- More thorough (tests full pipeline)
-- Easier to debug (good stderr/stdout reveals issues)
-- Simpler (no mocking, no fine-grained setup)
-- Matches use case (CLI transforms files)
-
-### Running Tests
-```bash
-# All tests
-npm test
-
-# Watch mode
-npm test -- --watch
-
-# Specific test
-npm test -- apply
-```
-
----
-
-## Key Files & Documentation
-
-### Essential Reading
-- [`README.md`](./README.md) - Quick start guide
-- [`PROJECT.md`](./PROJECT.md) - **Complete project overview** (features, status, roadmap)
-- [`CLI.md`](./CLI.md) - CLI usage documentation
-
-### Core Engine Code
-- `src/core/` - Core engine (event sourcing, forecasters, validation)
-- `src/core/engine.ts` - Main engine API (createEngine, preparePrompt, aggregate)
-- `src/core/validation.ts` - Zod validation schemas (source of truth)
-- `src/core/forecasters/` - Forecaster implementations (Gemini, mock)
-
-### CLI Implementation
-- `src/index.ts` - CLI entry point (commander.js)
-- `src/commands/` - Command implementations
-- `src/io/` - File I/O adapters (JSONL, Markdown, YAML)
-
----
-
-## Development Environment
-
-Development uses Claude Code Web. SessionStart hook (`scripts/init-session.sh`) auto-installs dependencies.
-
-### Required Environment Variables
-
-Set these in CCWeb session configuration:
-- `GITHUB_TOKEN` - Required for gh CLI (PRs, comments, issues)
-- `GEMINI_API_KEY` - Optional (uses mock forecaster if not set)
-
-### Git Workflow
-- **Main branch:** For direct commits
-- **Feature branches:** For new features (create PR)
-- Branch naming: `claude/<description>-<session-id>`
-- Commit messages: Clear, concise, imperative mood
+**What's NOT here (yet):**
+- No CLI implementation (will be built in Milestone 3+)
+- No scenario generation code (will be built in Milestone 3+)
+- No examples/fixtures (will be created alongside tooling)
 
 ---
 
@@ -164,6 +46,22 @@ Set these in CCWeb session configuration:
 - **Push back** on unclear requirements or mistakes
 - **Use his time wisely** - don't delegate work you can do yourself
 
+### Critical Constraint: Expert Knowledge
+
+**DO NOT write expert domain content.** The `knowledge/` folder will contain Jörn's mental models about AI governance, geopolitics, etc. AI agents cannot fabricate this - it must come from the expert.
+
+What AI agents CAN do:
+- Help structure and organize knowledge Jörn provides
+- Suggest questions to elicit more detail
+- Identify gaps or inconsistencies in documented knowledge
+- Curate and annotate source materials Jörn points to
+- Build tooling to work with the knowledge base
+
+What AI agents CANNOT do:
+- Invent expert beliefs or probability estimates
+- Write domain content without explicit expert input
+- Assume what the expert thinks about any topic
+
 ### Proposed Changes
 - Proposals to core docs must be marked `[PROPOSED]`
 - Don't overwrite accepted text until Jörn explicitly approves
@@ -171,86 +69,108 @@ Set these in CCWeb session configuration:
 
 ---
 
-## Common Tasks
+## Current State
 
-### Adding a New Command
-1. Create command file in `src/commands/`
-2. Implement command following existing patterns (prepare-prompt, llm, apply, validate)
-3. Register command in `src/index.ts`
-4. Add tests in `tests/integration.test.ts`
-5. Update documentation (CLI.md, PROJECT.md)
-6. Run full test suite before committing
+**Phase:** Pre-Milestone 1
 
-### Fixing a Bug
-1. Write a failing test that reproduces the bug
-2. Fix the bug
-3. Verify test now passes
-4. Check no regressions (run full test suite)
-5. Commit with clear message
+**What exists:**
+- PROJECT.md with full vision and roadmap
+- This developer guide
+- Minimal package scaffolding
+- Empty knowledge/ folder ready for expert content
 
-### Improving Tests
-1. Review test files for gaps
-2. Add tests with new fixtures/expected outputs
-3. Update test README if patterns change
+**What's next:**
+- Jörn begins knowledge capture (Milestone 1)
+- AI agents can help with structure, questions, organization
+- No code to write until Milestone 3
 
 ---
 
-## Technical Details
+## How to Help
+
+### During Milestone 1 (Knowledge Capture)
+The expert writes domain content. AI agents support by:
+- Asking clarifying questions about mental models
+- Suggesting structure for organizing knowledge
+- Pointing out gaps: "You mentioned X but not how it relates to Y"
+- Helping with formatting and organization
+- NOT writing domain content themselves
+
+### During Milestone 2 (Knowledge Enrichment)
+- Help find and curate source materials the expert identifies
+- Annotate sources with relevance to expert claims
+- Organize sources by topic/theme
+
+### During Milestone 3+ (Game-ification and Tooling)
+- Build scenario sampling infrastructure
+- Implement CLI tools for working with knowledge base
+- Test and iterate on prompt engineering
+- This is when significant code gets written
+
+---
+
+## Development Environment
+
+Development uses Claude Code Web. SessionStart hook (`scripts/init-session.sh`) runs on session start.
 
 ### Environment Variables
-```bash
-# Required for Gemini API (production)
-GEMINI_API_KEY=your_key_here
+Set in CCWeb session configuration:
+- `GITHUB_TOKEN` - Required for gh CLI (PRs, comments, issues)
 
-# Optional: use mock forecaster (testing)
-# (configured in config.yaml, not env var)
-```
-
-### Build Commands
-```bash
-npm run build              # Build CLI (TypeScript → dist/)
-npm run dev                # Run CLI in dev mode (tsx)
-npm run typecheck          # Type check without building
-npm run test               # Run integration tests
-npm run check              # Typecheck + tests
-```
-
-### File Formats
-- **JSONL (event logs):** One JSON object per line, newline-delimited
-- **YAML (config):** API keys, model settings, forecast options
-- **Markdown (bundle):** System prompt + materials in markdown format
+### Git Workflow
+- **Main branch:** For direct commits during setup
+- **Feature branches:** For larger changes
+- Branch naming: `claude/<description>-<session-id>`
+- Commit messages: Clear, concise, imperative mood
 
 ---
 
-## Getting Help
+## Code Conventions (for future development)
 
-### Resources
-- **PROJECT.md** - Feature registry, status, roadmap
-- **Code itself** - Literate programming, documentation in code
-- **Skills** - `.claude/skills/` for doc maintenance tasks
+### KISS & YAGNI
+- Simple, standard, well-known solutions only
+- Don't add features beyond what's requested
+- Don't refactor code you didn't change
+- Delete unused code completely
 
-### Questions?
-- Check documentation first (PROJECT.md, README.md)
-- Review existing code for patterns
-- Ask Jörn directly if ambiguous or blocked
+### Aggressively Prune False Information
+- Never document removed features or previous versions
+- Only current state matters
+- False or misleading information is worse than no documentation
+
+### Progressive Disclosure
+- Read what's relevant to your task
+- Documentation lives in code where possible
+- Extra guidance in: `CLAUDE.md`, `PROJECT.md`
 
 ---
 
-## Current State (2026-01-22)
+## Quick Commands
 
-### What Works ✅
-- Core 3 commands (prepare-prompt, llm, apply)
-- Utility command (validate)
-- Integration tests (input→output)
-- Example scenarios
+```bash
+# Repo overview and sanity checks
+bash scripts/hello.sh
 
-### What's In Progress ⚠️
-- Initial setup and implementation
+# Initialize session (runs automatically on CCWeb)
+bash scripts/init-session.sh
+```
 
-### Future Features (YAGNI) ❌
-- Scaffolding commands (init, build-bundle)
-- Replay/recording commands
-- Export/diff/stats commands
+Future commands (once tooling is built):
+```bash
+npm test          # Run tests
+npm run typecheck # Type check
+npm run dev       # Run CLI in dev mode
+```
+
+---
+
+## Key Documents
+
+| Document | Purpose |
+|----------|---------|
+| `PROJECT.md` | Vision, milestones, design principles - **read first** |
+| `CLAUDE.md` | This file - developer guide for AI agents |
+| `knowledge/README.md` | How the knowledge base is organized |
 
 ---
 

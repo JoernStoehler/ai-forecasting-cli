@@ -49,13 +49,9 @@ from types import SimpleNamespace
 # ---------- configuration (edit when the repo structure changes) ----------
 CONFIG = SimpleNamespace(
     must_show={
-        Path("src"),
-        Path("tests"),
-        Path("examples"),
-        Path("docs"),
+        Path("knowledge"),
         Path(".claude"),
         Path("scripts"),
-        Path(".devcontainer"),
         Path("README.md"),
         Path("CLAUDE.md"),
         Path("PROJECT.md"),

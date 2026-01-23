@@ -1,91 +1,36 @@
-# AI Forecasting CLI
+# AI Forecasting
 
-Command-line interface for the AI forecasting game engine. Build and simulate AI governance scenarios using LLM-based game masters.
+A system for transferring expert mental models to AI agents, enabling them to sample plausible future scenarios.
 
-## Quick Start
+## The Problem
 
-```bash
-# Install dependencies
-npm install
+Experts have "cached thoughts" - compressed mental models built from years of exposure to information. Simply asking an LLM to write a scenario produces generic outputs that don't reflect expert intuition about base rates, correlations, and tail risks.
 
-# Run development mode
-npm run dev -- --help
+## The Approach
 
-# Build for production
-npm run build
+1. **Capture** expert knowledge in natural language (not just conclusions, but reasoning)
+2. **Enrich** with source materials that ground those mental models
+3. **Structure** for AI agents to sample scenarios via explicit random choices
 
-# Run typecheck and tests
-npm run check
+The output: sampled scenarios that reflect expert probability distributions, not generic LLM priors.
+
+## Current State
+
+**Phase:** Pre-Milestone 1 (setup and planning)
+
+See [PROJECT.md](./PROJECT.md) for the full vision, milestones, and design principles.
+
+See [CLAUDE.md](./CLAUDE.md) for developer guide (for AI agents working on this project).
+
+## Structure
+
 ```
-
-## Core Commands
-
-### 1. `prepare-prompt` - Inspect LLM Prompt
-
-Transform event log to LLM prompt (for inspection or manual LLM use).
-
-```bash
-npm run dev -- prepare-prompt eventlog.jsonl --bundle bundle.md --format text | less
+ai-forecasting-cli/
+├── PROJECT.md      # Vision, milestones, design principles
+├── CLAUDE.md       # Developer guide for AI agents
+├── knowledge/      # Expert knowledge and sources (to be created)
+└── scripts/        # Utility scripts
 ```
-
-### 2. `llm` - Call LLM
-
-Call LLM to generate new events from current event log.
-
-```bash
-export GEMINI_API_KEY=your_key_here
-npm run dev -- llm eventlog.jsonl --config config.yaml > new-events.jsonl
-```
-
-### 3. `apply` - Apply Events
-
-Apply new commands/events to event log (validates, normalizes, appends).
-
-```bash
-npm run dev -- apply eventlog.jsonl new-events.jsonl --in-place
-```
-
-### 4. `validate` - Validate Files
-
-Validate file formats and schemas.
-
-```bash
-npm run dev -- validate eventlog.jsonl
-npm run dev -- validate bundle.md
-npm run dev -- validate config.yaml
-```
-
-## Example Workflow
-
-```bash
-cd examples/basic
-
-# Validate files
-npm run dev -- validate eventlog.jsonl
-
-# Inspect prompt
-npm run dev -- prepare-prompt eventlog.jsonl --bundle bundle.md --format text | less
-
-# Call LLM
-export GEMINI_API_KEY=your_key_here
-npm run dev -- llm eventlog.jsonl --config config.yaml > new-events.jsonl
-
-# Review and apply
-cat new-events.jsonl
-npm run dev -- apply eventlog.jsonl new-events.jsonl --in-place
-```
-
-## File Formats
-
-- **Event Log (JSONL)**: One JSON event per line, append-only
-- **Config (YAML)**: API keys, model settings, forecast options
-- **Bundle (Markdown)**: System prompt + expert materials
-
-## Development
-
-Clone and ask Claude Code if you have questions about usage, the code, or anything else.
-
-See [CLAUDE.md](./CLAUDE.md) for developer guide and [PROJECT.md](./PROJECT.md) for project status.
 
 ## License
 
