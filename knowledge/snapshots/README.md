@@ -55,6 +55,12 @@ Markdown extracts from PDFs and reports for AI-friendly processing.
 | `extracted/forecasting_track_records.md` | Multiple | 2026-01-25 | AI prediction retrospectives, calibration data |
 | `extracted/public_opinion_ai.md` | Pew, Gallup, Ipsos | 2026-01-25 | Public attitudes 2022-2025 |
 | `extracted/ai_company_valuations.md` | Multiple | 2026-01-25 | Funding rounds and valuations 2022-2025 |
+| `extracted/pause_ai.md` | Multiple | 2026-01-25 | Pause AI movement, protests, open letters |
+| `extracted/lesswrong_ai.md` | LessWrong | 2026-01-25 | AI safety compilations, field growth |
+| `extracted/miri_updates.md` | MIRI | 2026-01-25 | Strategy pivot, Yudkowsky statements |
+| `extracted/anthropic_safety.md` | Anthropic | 2026-01-25 | RSP, interpretability, Constitutional AI |
+| `extracted/openai_safety.md` | Multiple | 2026-01-25 | Superalignment, departures, governance |
+| `extracted/xrisk_forecasting.md` | FRI, Metaculus | 2026-01-25 | XPT, prediction markets, expert surveys |
 
 ## Access Notes
 

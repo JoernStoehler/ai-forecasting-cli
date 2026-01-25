@@ -16,8 +16,14 @@
 - Public opinion: Compiled (Pew, Gallup, Ipsos, 2022-2025)
 - AI company valuations: Compiled (funding rounds 2022-2025)
 - Capability surprises: Compiled (unexpected developments)
+- Pause AI movement: Compiled (protests, open letters, policy proposals)
+- LessWrong AI safety: Compiled (annual reviews, field growth, predictions)
+- MIRI updates: Compiled (strategy pivot, Yudkowsky, governance focus)
+- Anthropic safety: Compiled (RSP evolution, interpretability, Constitutional AI)
+- OpenAI safety: Compiled (Superalignment, departures, governance restructuring)
+- X-risk forecasting: Compiled (XPT, Metaculus, prediction markets)
 
-**Total:** 13 extracted documents in `knowledge/snapshots/extracted/`
+**Total:** 19 extracted documents in `knowledge/snapshots/extracted/`
 
 ---
 
