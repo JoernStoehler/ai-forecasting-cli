@@ -2,7 +2,32 @@
 
 **Goal:** Gather historical events (2020-2025) relevant to calibrating an AI x-risk model.
 
-**Status:** Phase 1 complete - see findings below
+**Status:** Phase 2 complete - see findings below
+
+**Phase 2 Completed (2026-01-25):**
+- Governance events 2023-2025: Extracted (180+ events across 3 files)
+- Lab safety commitments: Extracted (OpenAI, Anthropic, Microsoft, xAI, Meta)
+- AI Incident Database: Downloaded via Kaggle (515 incidents, 98k reports)
+- Epoch AI capability trends: Extracted (April 2024 breakpoint, infrastructure scaling)
+- Safety research developments: Compiled (2023-2025 timeline)
+- METR/Apollo evaluations: Extracted (scheming, dangerous capabilities, time horizons)
+- China AI events: Extracted (governance, capabilities, safety, US-China dynamics)
+- Forecasting track records: Compiled (Steinhardt, Metaculus, superforecasters)
+- Public opinion: Compiled (Pew, Gallup, Ipsos, 2022-2025)
+- AI company valuations: Compiled (funding rounds 2022-2025)
+- Capability surprises: Compiled (unexpected developments)
+- Pause AI movement: Compiled (protests, open letters, policy proposals)
+- LessWrong AI safety: Compiled (annual reviews, field growth, predictions)
+- MIRI updates: Compiled (strategy pivot, Yudkowsky, governance focus)
+- Anthropic safety: Compiled (RSP evolution, interpretability, Constitutional AI)
+- OpenAI safety: Compiled (Superalignment, departures, governance restructuring)
+- X-risk forecasting: Compiled (XPT, Metaculus, prediction markets)
+- Non-AI context: Economics, geopolitics, politics, technology, social trends, black swans
+- Safety org research: DeepMind, Anthropic interpretability, OpenAI alignment, Redwood/MATS
+- Tech/labor: Layoffs, AI job displacement, antitrust cases
+- Other: Cyber warfare, robotics, AI in education
+
+**Total:** 34 extracted documents in `knowledge/snapshots/extracted/`
 
 ---
 
