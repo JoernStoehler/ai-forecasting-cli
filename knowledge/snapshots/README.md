@@ -44,10 +44,17 @@ Markdown extracts from PDFs and reports for AI-friendly processing.
 |------|--------|-----------|-------|
 | `extracted/frontier_models_timeline.md` | Epoch AI | 2026-01-23 | 43 frontier models 2020-2025 |
 | `extracted/governance_events_2024_2025.md` | Oliver Patel Substack | 2026-01-25 | 150+ governance events |
+| `extracted/governance_2023.md` | Multiple | 2026-01-25 | 28 governance events (Bletchley, Biden EO, EU AI Act) |
 | `extracted/lab_safety_commitments.md` | AI Lab Watch | 2026-01-25 | Lab commitments + integrity incidents |
 | `extracted/ai_incidents_summary.md` | AIID Kaggle | 2026-01-25 | Incident statistics and categories |
 | `extracted/capability_trends.md` | Epoch AI Data Insights | 2026-01-25 | April 2024 acceleration, infrastructure scaling |
+| `extracted/capability_surprises.md` | Multiple | 2026-01-25 | Unexpected developments 2022-2025 |
 | `extracted/safety_research_developments.md` | Multiple (FLI, METR, Anthropic) | 2026-01-25 | Safety research timeline 2023-2025 |
+| `extracted/metr_apollo_evals.md` | METR, Apollo Research | 2026-01-25 | Frontier model evaluations, scheming findings |
+| `extracted/china_ai_events.md` | ChinAI, Concordia AI | 2026-01-25 | China AI developments 2023-2025 |
+| `extracted/forecasting_track_records.md` | Multiple | 2026-01-25 | AI prediction retrospectives, calibration data |
+| `extracted/public_opinion_ai.md` | Pew, Gallup, Ipsos | 2026-01-25 | Public attitudes 2022-2025 |
+| `extracted/ai_company_valuations.md` | Multiple | 2026-01-25 | Funding rounds and valuations 2022-2025 |
 
 ## Access Notes
 
