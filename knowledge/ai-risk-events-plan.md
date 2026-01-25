@@ -2,7 +2,16 @@
 
 **Goal:** Gather historical events (2020-2025) relevant to calibrating an AI x-risk model.
 
-**Status:** Phase 1 complete - see findings below
+**Status:** Phase 2 in progress - see findings below
+
+**Phase 2 Progress (2026-01-25):**
+- Governance events 2024-2025: Extracted (150+ events)
+- Lab safety commitments: Extracted (OpenAI, Anthropic, Microsoft, xAI, Meta)
+- AI Incident Database: Downloaded via Kaggle (515 incidents, 98k reports)
+- Epoch AI capability trends: Extracted (April 2024 breakpoint, infrastructure scaling)
+- Safety research developments: Compiled (2023-2025 timeline)
+
+See `knowledge/snapshots/extracted/` for all extracts.
 
 ---
 

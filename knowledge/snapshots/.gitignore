@@ -2,6 +2,11 @@
 *.csv
 *.json
 *.pdf
+*.bson
+
+# Large data folders
+aiid/
+epoch/
 
 # Keep markdown extracts and documentation
 !*.md
