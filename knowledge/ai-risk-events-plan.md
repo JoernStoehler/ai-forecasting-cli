@@ -22,8 +22,12 @@
 - Anthropic safety: Compiled (RSP evolution, interpretability, Constitutional AI)
 - OpenAI safety: Compiled (Superalignment, departures, governance restructuring)
 - X-risk forecasting: Compiled (XPT, Metaculus, prediction markets)
+- Non-AI context: Economics, geopolitics, politics, technology, social trends, black swans
+- Safety org research: DeepMind, Anthropic interpretability, OpenAI alignment, Redwood/MATS
+- Tech/labor: Layoffs, AI job displacement, antitrust cases
+- Other: Cyber warfare, robotics, AI in education
 
-**Total:** 19 extracted documents in `knowledge/snapshots/extracted/`
+**Total:** 34 extracted documents in `knowledge/snapshots/extracted/`
 
 ---
 
