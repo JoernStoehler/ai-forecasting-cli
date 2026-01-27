@@ -26,16 +26,8 @@ Read PROJECT.md for vision and milestones. Run `bash scripts/hello.sh` for repo 
 
 ## Development Environment
 
-### On-Demand Setup
-
-```bash
-# Install gh CLI (required for PRs, issues, comments)
-mkdir -p ~/.local/bin && \
-curl -fsSL https://github.com/cli/cli/releases/download/v2.62.0/gh_2.62.0_linux_amd64.tar.gz | \
-tar -xzf - -C /tmp && \
-mv /tmp/gh_2.62.0_linux_amd64/bin/gh ~/.local/bin/ && \
-export PATH="$HOME/.local/bin:$PATH"
-```
+### Auto-Installed Tools
+- `gh` CLI - installed by `scripts/init-session.sh` if not present
 
 ### Environment Variables
 - `GITHUB_TOKEN` or `GH_TOKEN` - gh CLI auth
