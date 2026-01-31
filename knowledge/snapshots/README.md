@@ -61,6 +61,8 @@ Markdown extracts from PDFs and reports for AI-friendly processing.
 | `extracted/anthropic_safety.md` | Anthropic | 2026-01-25 | RSP, interpretability, Constitutional AI |
 | `extracted/openai_safety.md` | Multiple | 2026-01-25 | Superalignment, departures, governance |
 | `extracted/xrisk_forecasting.md` | FRI, Metaculus | 2026-01-25 | XPT, prediction markets, expert surveys |
+| `extracted/agi_ruin_technical.md` | MIRI, LessWrong | 2026-01-28 | Yudkowsky's 43-point x-risk argument |
+| `extracted/miri_governance_proposal.md` | MIRI TGT, arXiv | 2026-01-28 | International ASI prevention treaty |
 
 ## Access Notes
 
