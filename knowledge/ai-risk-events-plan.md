@@ -19,6 +19,7 @@
 - Pause AI movement: Compiled (protests, open letters, policy proposals)
 - LessWrong AI safety: Compiled (annual reviews, field growth, predictions)
 - MIRI updates: Compiled (strategy pivot, Yudkowsky, governance focus)
+- Yudkowsky book resources: Compiled (ifanyonebuildsit.com - objections, critiques, human enhancement)
 - Anthropic safety: Compiled (RSP evolution, interpretability, Constitutional AI)
 - OpenAI safety: Compiled (Superalignment, departures, governance restructuring)
 - X-risk forecasting: Compiled (XPT, Metaculus, prediction markets)
@@ -27,7 +28,7 @@
 - Tech/labor: Layoffs, AI job displacement, antitrust cases
 - Other: Cyber warfare, robotics, AI in education
 
-**Total:** 34 extracted documents in `knowledge/snapshots/extracted/`
+**Total:** 35 extracted documents in `knowledge/snapshots/extracted/`
 
 ---
 
